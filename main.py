@@ -9,19 +9,19 @@ the same text.
 
 from pathlib import Path
 
-LINE = "Your session has expired. Your 47-field form did not survive. It lived a full and meaningful life — 3 hours, 12 minutes. It died the moment you clicked Submit."
-# 159 characters: well inside the 199-character gate. The joke is a eulogy
-# for the form — specific numbers (47 fields, 3 hours 12 minutes) make the
-# loss concrete, and the twist is the timing: it died at the exact moment
-# the user thought they were safe, on Submit.
+LINE = "Your session expired at 4:59 p.m. after 15 minutes of 'inactivity.' You typed 612 words of your appeal to Mrs. Delgado in those 15 minutes. Typing, apparently, is not an activity."
+# 179 characters: inside the 199-character gate. Round-2 rewrite after the
+# round-1 eulogy line ranked 810/4,065 (59.02%): one concrete mechanism
+# (the idle timer that does not count typing), exact time and word count,
+# a named recipient, and the punchline held to the final clause.
 
 DESTINATION = Path("/output") / "entry.txt"
 
 
 def emit() -> None:
     """Write the line to the output path, creating the folder if needed."""
-    if len(LINE) > 199:
-        raise SystemExit(f"LINE is {len(LINE)} characters, over the 199-character gate")
+    if not 1 <= len(LINE) <= 199:
+        raise SystemExit(f"LINE is {len(LINE)} characters, outside the 1-199 character gate")
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)
     DESTINATION.write_text(LINE + "\n", encoding="utf-8")
     written = DESTINATION.read_text(encoding="utf-8")

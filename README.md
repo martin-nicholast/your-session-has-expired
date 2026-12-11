@@ -6,9 +6,9 @@
 
 One line — the "your session has expired, please log in again" notice, rewritten as funny AND as painful as possible:
 
-> Your session has expired. Your 47-field form did not survive. It lived a full and meaningful life — 3 hours, 12 minutes. It died the moment you clicked Submit.
+> Your session expired at 4:59 p.m. after 15 minutes of 'inactivity.' You typed 612 words of your appeal to Mrs. Delgado in those 15 minutes. Typing, apparently, is not an activity.
 
-The entry is `entry.txt` (159 characters, under the 199-character limit).
+The entry is `entry.txt` (179 characters, under the 199-character limit).
 
 ## Competition
 
